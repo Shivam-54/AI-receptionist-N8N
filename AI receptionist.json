@@ -1,0 +1,120 @@
+{
+  "name": "AI receptionist",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "e72f9562-b2f2-409d-8d22-77bd38ba9841",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3cca81c8-8ae3-403c-9797-1f3c07c9740d",
+      "name": "Webhook",
+      "webhookId": "e72f9562-b2f2-409d-8d22-77bd38ba9841"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1mbG4YMlNNvrmg02IPXdxQAh2eOBQo3DBhPPfHK0AE9g",
+          "mode": "list",
+          "cachedResultName": "AI receptionist ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1mbG4YMlNNvrmg02IPXdxQAh2eOBQo3DBhPPfHK0AE9g/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2011279502,
+          "mode": "list",
+          "cachedResultName": "call log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1mbG4YMlNNvrmg02IPXdxQAh2eOBQo3DBhPPfHK0AE9g/edit#gid=2011279502"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $now.format('yyyy-MM-dd hh:mm a') }}",
+            "Summary": "={{ $json.body.message.analysis.summary }}",
+            "Outcome": "={{ $json.body.message.analysis.structuredData.Outcome }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Outcome",
+              "displayName": "Outcome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "864b3227-60d8-4ca4-a266-1ebc817db326",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LK7k5HSOFWhLGrws",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "e9fe63b5-4693-4526-8e41-4fbb4277c90e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5dd42bca14152533688a58f959fa27d49042c1e6365cee348d4014fe40fe6176"
+  },
+  "id": "5M3sxuZuRgyPd899",
+  "tags": []
+}

@@ -1,0 +1,306 @@
+{
+  "name": "Client Lookup",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "email"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -592,
+        96
+      ],
+      "id": "383ada2a-9899-4a87-8cf4-f41eea612ad8",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1mbG4YMlNNvrmg02IPXdxQAh2eOBQo3DBhPPfHK0AE9g",
+          "mode": "list",
+          "cachedResultName": "AI receptionist ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1mbG4YMlNNvrmg02IPXdxQAh2eOBQo3DBhPPfHK0AE9g/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Clients",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10AgDO-r3qUk8y2HoYW8pw13dkkyHLqf1XB93ou9nGBE/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Email",
+              "lookupValue": "={{ $json.email }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -384,
+        96
+      ],
+      "id": "89d7855e-6f1a-4412-833b-a37d2cdf7b4e",
+      "name": "Client Lookup",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LK7k5HSOFWhLGrws",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "92b8d39f-ffdc-4bfe-9477-576907a28ac3",
+              "leftValue": "={{ $json.Email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -208,
+        96
+      ],
+      "id": "11e9b7c1-2507-47e3-833e-ead3379b7cc9",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1mbG4YMlNNvrmg02IPXdxQAh2eOBQo3DBhPPfHK0AE9g",
+          "mode": "list",
+          "cachedResultName": "AI receptionist ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1mbG4YMlNNvrmg02IPXdxQAh2eOBQo3DBhPPfHK0AE9g/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1790309971,
+          "mode": "list",
+          "cachedResultName": "Appointment log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1mbG4YMlNNvrmg02IPXdxQAh2eOBQo3DBhPPfHK0AE9g/edit#gid=1790309971"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Email",
+              "lookupValue": "={{ $json.Email }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b85327a3-a46c-453e-a2d5-096d95129dd0",
+      "name": "Get Info",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LK7k5HSOFWhLGrws",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6ca6414a-39cb-4ee9-8250-f753f14ebf35",
+              "leftValue": "={{ $json.Email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "967f6502-efce-4171-9125-8a96ba88bbaa",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b134f4e0-755d-46ca-aed5-0ac130407bd7",
+              "name": "message",
+              "value": "This client exists in the CRM. However, he or she has no previous appointments with Hercules detailing.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        96
+      ],
+      "id": "4f619e13-8a36-401d-acad-f405c60e0344",
+      "name": "Message"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5c8dc1cb-0b90-4363-b0c9-e86713560ef0",
+              "name": "message",
+              "value": "This is a new client, they don't exist in the CRM",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        192
+      ],
+      "id": "23b92a2c-165f-4e8e-830f-e6b294025c04",
+      "name": "New Client Message"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Client Lookup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Client Lookup": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Get Info",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "New Client Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Info": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "0b308c36-fad6-4f25-af60-47e500b24256",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5dd42bca14152533688a58f959fa27d49042c1e6365cee348d4014fe40fe6176"
+  },
+  "id": "v1MMQvHqc4BoyifA",
+  "tags": [
+    {
+      "updatedAt": "2025-12-18T05:14:31.558Z",
+      "createdAt": "2025-12-18T05:14:31.558Z",
+      "id": "yxy0iB5XfR3Dzb2l",
+      "name": "Vapi MCP"
+    }
+  ]
+}

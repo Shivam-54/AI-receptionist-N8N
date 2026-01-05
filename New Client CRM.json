@@ -1,0 +1,137 @@
+{
+  "name": "New Client CRM",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "email"
+            },
+            {
+              "name": "fullName"
+            },
+            {
+              "name": "phoneNumber",
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "10929102-a6bf-4416-913f-2ca14f3362a0",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1mbG4YMlNNvrmg02IPXdxQAh2eOBQo3DBhPPfHK0AE9g",
+          "mode": "list",
+          "cachedResultName": "AI receptionist ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1mbG4YMlNNvrmg02IPXdxQAh2eOBQo3DBhPPfHK0AE9g/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Client",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1mbG4YMlNNvrmg02IPXdxQAh2eOBQo3DBhPPfHK0AE9g/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $json.email }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name ",
+              "displayName": "Name ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone ",
+              "displayName": "Phone ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "266eae56-412d-486b-834f-ed2ec1d60b2b",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LK7k5HSOFWhLGrws",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "027c6ca6-561f-4d60-a784-99c8acd7734c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5dd42bca14152533688a58f959fa27d49042c1e6365cee348d4014fe40fe6176"
+  },
+  "id": "MkfmWvgJJoEsKDWA",
+  "tags": [
+    {
+      "updatedAt": "2025-12-18T05:14:31.558Z",
+      "createdAt": "2025-12-18T05:14:31.558Z",
+      "id": "yxy0iB5XfR3Dzb2l",
+      "name": "Vapi MCP"
+    }
+  ]
+}

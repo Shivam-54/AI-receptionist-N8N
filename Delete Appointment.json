@@ -1,0 +1,203 @@
+{
+  "name": "Delete Appointment",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "eventID"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0343c254-6f54-491e-81f8-9c4cd4764150",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "calendar": {
+          "__rl": true,
+          "value": "steveharin81@gmail.com",
+          "mode": "list",
+          "cachedResultName": "steveharin81@gmail.com"
+        },
+        "eventId": "={{ $json.eventID }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "814aab69-6e9a-47c8-a51e-1311bc802287",
+      "name": "Delete an event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "LOJ6SBBsjenBeBSK",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1mbG4YMlNNvrmg02IPXdxQAh2eOBQo3DBhPPfHK0AE9g",
+          "mode": "list",
+          "cachedResultName": "AI receptionist ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1mbG4YMlNNvrmg02IPXdxQAh2eOBQo3DBhPPfHK0AE9g/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1790309971,
+          "mode": "list",
+          "cachedResultName": "Appointment log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1mbG4YMlNNvrmg02IPXdxQAh2eOBQo3DBhPPfHK0AE9g/edit#gid=1790309971"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $json.originalStartTime }}",
+            "Notes": "Canceled",
+            "ID": "={{ $('When Executed by Another Workflow').item.json.eventID }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Appointment Type",
+              "displayName": "Appointment Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        0
+      ],
+      "id": "0a39dd18-9c5d-4143-977a-95ad7b4d940b",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LK7k5HSOFWhLGrws",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Delete an event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete an event": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d3d43545-f624-47da-992d-1e8e5c03f14f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5dd42bca14152533688a58f959fa27d49042c1e6365cee348d4014fe40fe6176"
+  },
+  "id": "V74RD7VWCXl1MaAP",
+  "tags": [
+    {
+      "updatedAt": "2025-12-18T05:14:31.558Z",
+      "createdAt": "2025-12-18T05:14:31.558Z",
+      "id": "yxy0iB5XfR3Dzb2l",
+      "name": "Vapi MCP"
+    }
+  ]
+}
